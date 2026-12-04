@@ -183,6 +183,7 @@ sys_setnice(void)
   return ksetnice(pid, nice);
 }
 
+#ifdef SCHEDULER_MLFQ
 uint64
 sys_setburst(void)
 {
@@ -196,3 +197,4 @@ sys_setburst(void)
 
   return ksetburst(pid, burst, conf);
 }
+#endif
